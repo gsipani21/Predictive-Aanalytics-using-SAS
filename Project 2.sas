@@ -155,7 +155,7 @@ run;
 /* Final model - Logistic Regression */
 /* (i) Estimation of the model without considering rare events*/
 proc logistic data=advertise_sampled;
-class device_platform_class;
+class device_platform_class publisher_id_class device_os_class device_make_class;
  logit: model install (event='1') = device_volume wifi resolution device_height device_width publisher_id_class device_os_class device_make_class device_platform_class;
 run;
 
@@ -185,7 +185,7 @@ off=log( (r1*(1-p1)) / ((1-r1)*p1) );
 run;
 
 proc logistic data=sub;
-class device_platform_class;
+class device_platform_class publisher_id_class device_os_class device_make_class;
 model install (event="1")=device_volume wifi resolution device_height device_width publisher_id_class device_os_class device_make_class device_platform_class;
 output out=out p=pnowt;
 title "True Parameters: -8.1248 (intercept)";
@@ -193,7 +193,7 @@ title2 "Unadjusted Model";
 run;
 
 proc logistic data=out;
-class device_platform_class;
+class device_platform_class publisher_id_class device_os_class device_make_class;
 model install (event="1")=device_volume wifi resolution device_height device_width publisher_id_class device_os_class device_make_class device_platform_class;
 weight w;
 output out=out p=pwt;
@@ -201,7 +201,7 @@ title2 "Weight-adjusted Model";
 run;
 
 proc logistic data=out;
-class device_platform_class;
+class device_platform_class publisher_id_class device_os_class device_make_class;
 model install (event="1")=device_volume wifi resolution device_height device_width publisher_id_class device_os_class device_make_class device_platform_class / offset=off;
 output out=out xbeta=xboff;
 title2 "Offset-adjusted Model";
